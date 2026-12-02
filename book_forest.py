@@ -40,41 +40,70 @@ file = Path('wordy_collector.json')
 # check if the file exists
 wordy_collector = load_data(file)
 
-choice = ''
+menu_choice = ''
+while menu_choice != '4':
+    # resest choice
+    choice = ''
 
-while choice != 'n':
-    # acquire the book name
-    # the strip strips whitespace like if the user entered  ' george' notice the space in front so .strip would go like 'george'
-    # title capitalizes the beginning of each word such as 'George Orwell'
-    book_name = input('Enter your book name: ').strip().title()
+    # create a menu choice
+    print("1. Add books and vocabulary")
+    print("2. Search vocabulary")
+    print("3. View saved books")
+    print("4. Exit")
 
-    # add to dictionary
-    # check if the key is in there first
-    if book_name not in wordy_collector:
-        wordy_collector[book_name] = {}
-        print('successfully added')
+    menu_choice = input("\nSelect an option: ")
 
-    word_choice = ''
+    # branch off depending on choice. option 1
+    if menu_choice == '1':
 
-    while word_choice != 'n':
-        # acquire the word
-        book_word = input('\nEnter the word: ').strip().title()
+        while choice != 'n':
+            # acquire the book name
+            # the strip strips whitespace like if the user entered  ' george' notice the space in front so .strip would go like 'george'
+            # title capitalizes the beginning of each word such as 'George Orwell'
+            book_name = input('Enter your book name: ').strip().title()
 
-        # acquire the definition
-        word_definition = input('\nEnter your definition of the word or copy and paste from the web: ').strip()
+            # add to dictionary
+            # check if the key is in there first
+            if book_name not in wordy_collector:
+                wordy_collector[book_name] = {}
+                print('successfully added')
 
-        # add to dictionary
-        wordy_collector[book_name][book_word] = word_definition
+            word_choice = ''
 
-        print('successfully added\n')
+            while word_choice != 'n':
+                # acquire the word
+                book_word = input('\nEnter the word: ').strip().title()
 
-        word_choice = input('add more words?\ny for yes n for no:').lower()
+                # acquire the definition
+                word_definition = input('\nEnter your definition of the word or copy and paste from the web: ').strip()
 
-        # save data
-        save_data(wordy_collector, file)
-        
-    choice = input('would you like to add another book?\ny for yes n for no: ').lower()
+                # add to dictionary
+                wordy_collector[book_name][book_word] = word_definition
 
+                print('successfully added\n')
+
+                word_choice = input('add more words?\ny for yes n for no:').lower()
+
+                # save data
+                save_data(wordy_collector, file)
+                
+            choice = input('would you like to add another book?\ny for yes n for no: ').lower()
+
+    elif menu_choice == '2':
+        search_word = input('Which word do you want to search for? ').strip().title()
+
+        # assume the word has not been found
+        found = False
+
+        for book, word_def in wordy_collector.items():
+            if search_word in word_def:
+                # word was found
+                found = True
+                print(f'book:{book}, word defintion: {word_def[search_word]}')
+
+        # word was not found 
+        if found == False:
+            print('Word not found')
 
 print(wordy_collector)
 
